@@ -39,7 +39,7 @@ group physics {
 
 :MAIN:
   loop forever(
-    Thing physics.Update.Player_update();
+    call physics.Update.Player_update();
     :STANDARD:display(physics.ents.Player.y);
   )
 ;
@@ -78,7 +78,26 @@ which as you may have guessed is the declaration of a function.
 functions are just reusable snippets of code. Functions are
 declared as `func <type> <name>(<arguments>) {<code>}` On line
 18 we see `Thing reference physics.ents.Player(` which defines
-a 
+a thing reference, thing references are just references to a
+thing, so that you can change the original thing. Thing
+references are declared as `Thing reference <object to
+reference>(<things to change>)`. On line 19 we use 
+`y(--physics:CONSTS:gravity)` to decrement y by CONSTANT gravity
+lets unpack this, `y(` refers to the y parameter of the Player
+reference the `--` refers to decrementing by an argument
+the `physics:CONSTS:gravity` refers to the CONSTANT gravity.
+On line 23 we can see `:CONSTS:` a set of colons used to
+enclose a name defines a box, boxes are special entry points
+for the language, `:CONSTS:` is the box used for defining
+constants for the current group and `:MAIN:` is the entry point
+for the program. Box values can be defined as `:<box name>: <box 
+values> ;`. On line 29 we have `loop forever(` loop is a keyword
+that denotes a loop, it runs the code in the loop and then checks
+whether or not the value passed into it is set to true (forever
+is always true). Loops are declared as follows `loop <evaluation>
+(<code>)`. The :STANDARD: box is the standard set of functions that
+you can use. On line 30 we see the `call` keyword, call is just
+used to call functions without a parameter to dump the output into.
 
 Its c equivalent would be this:
 ```
